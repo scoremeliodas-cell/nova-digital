@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA DIGITAL | Boutiques en ligne, sites web et produits numériques</title>
+<meta name="description" content="NOVA DIGITAL crée ta boutique en ligne, ton site web, tes vidéos publicitaires et te propose des e-books pour vendre en ligne et développer ton activité.">
+<meta name="theme-color" content="#0E0E0E">
+<meta property="og:title" content="NOVA DIGITAL | Donne une nouvelle dimension à ton business">
+<meta property="og:description" content="Solutions digitales pour vendre en ligne, attirer des clients et développer ton activité.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ===========================================================
+   NOVA DIGITAL — FEUILLE DE STYLE
+   Palette : blanc pur, blanc cassé, beige clair, noir élégant,
+   or champagne (accent).
+   MUSE AI : modifier les couleurs ici uniquement.
+   =========================================================== */
+:root{
+  --blanc:#FFFFFF;
+  --blanc-casse:#FAF8F5;
+  --beige:#F2EBE1;
+  --noir:#0E0E0E;
+  --gris:#5E5A54;
+  --or:#C7A764;          /* Or champagne - couleur d'accent */
+  --or-clair:#E6D4AB;
+  --ligne:#EDE7DE;
+  --ombre:0 10px 30px rgba(14,14,14,.07);
+  --ombre-forte:0 24px 60px rgba(14,14,14,.14);
+  --r:18px;
+  --max:1200px;
+  --t:.35s cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--noir);background:var(--blanc-casse);line-height:1.65;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.12;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5.4vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+h3{font-size:1.12rem;font-family:'Inter',sans-serif;font-weight:700}
+p{margin:0 0 1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.sect{padding:clamp(56px,8vw,104px) 0}
+.sur{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:14px}
+.sur::before{content:"";width:26px;height:1px;background:var(--or)}
+.lead{color:var(--gris);max-width:62ch}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform var(--t),box-shadow var(--t),background var(--t),color var(--t);will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn-or{background:var(--noir);color:#fff;box-shadow:0 10px 24px rgba(14,14,14,.18)}
+.btn-or:hover{background:var(--or);color:var(--noir);transform:translateY(-2px);box-shadow:0 14px 30px rgba(199,167,100,.4)}
+.btn-ligne{border:1px solid var(--noir);color:var(--noir)}
+.btn-ligne:hover{background:var(--noir);color:#fff;transform:translateY(-2px)}
+.btn-wa{background:#1FA855;color:#fff}
+.btn-wa:hover{background:#17864393;background:#178643;transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,168,85,.35)}
+.btn-bloc{width:100%}
+
+/* ---------- Barre d'annonce ---------- */
+.annonce{background:var(--noir);color:#F6F1E8;font-size:.8rem;text-align:center;padding:9px 16px;letter-spacing:.03em}
+.annonce b{color:var(--or-clair);font-weight:600}
+
+/* ---------- En-tête ---------- */
+.entete{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow var(--t)}
+.entete.scrolle{box-shadow:0 6px 24px rgba(14,14,14,.07)}
+.nav{display:flex;align-items:center;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.18rem;letter-spacing:.02em}
+.logo-m{width:34px;height:34px;flex:0 0 34px}
+.logo span{color:var(--or);font-weight:500}
+.menu{display:flex;gap:26px;margin-left:auto}
+.menu a{font-size:.92rem;font-weight:500;position:relative;padding:6px 0;color:#2A2723}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--or);transition:width var(--t)}
+.menu a:hover::after,.menu a.actif::after{width:100%}
+.outils{display:flex;align-items:center;gap:10px;margin-left:auto}
+.menu + .outils{margin-left:18px}
+.icone-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ligne);background:#fff;position:relative;transition:var(--t)}
+.icone-btn:hover{border-color:var(--or);transform:translateY(-2px)}
+.pastille{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--or);color:var(--noir);font-size:.7rem;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.pastille.on{transform:scale(1)}
+.wa-entete{padding:11px 20px;font-size:.88rem}
+.burger{display:none}
+
+/* ---------- Menu mobile ---------- */
+.voile{position:fixed;inset:0;background:rgba(14,14,14,.45);opacity:0;visibility:hidden;transition:var(--t);z-index:70}
+.voile.on{opacity:1;visibility:visible}
+.tiroir{position:fixed;top:0;right:0;height:100dvh;width:min(86vw,360px);background:#fff;z-index:80;transform:translateX(102%);transition:transform .4s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;padding:22px;overflow-y:auto}
+.tiroir.on{transform:none}
+.tiroir-haut{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.tiroir nav{display:flex;flex-direction:column;gap:4px}
+.tiroir nav a{padding:14px 4px;border-bottom:1px solid var(--ligne);font-weight:600;font-size:1.02rem}
+.tiroir .btn{margin-top:22px}
+
+/* ---------- Héros ---------- */
+.heros{position:relative;background:linear-gradient(180deg,#fff 0%,var(--blanc-casse) 100%);overflow:hidden}
+.heros::before{content:"";position:absolute;top:-180px;right:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(199,167,100,.26),transparent 68%);pointer-events:none}
+.heros-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:clamp(40px,6vw,76px) 0 clamp(50px,7vw,86px)}
+.heros h1{margin-bottom:18px}
+.heros h1 em{font-style:normal;color:var(--or)}
+.heros .lead{font-size:1.06rem}
+.heros-btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.preuve{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--gris)}
+.preuve svg{flex:0 0 18px;color:var(--or)}
+.heros-visuel{position:relative}
+.heros-visuel .cadre{border-radius:22px;overflow:hidden;box-shadow:var(--ombre-forte);background:#fff;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);transition:transform .6s var(--t)}
+.heros-visuel .cadre:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-6px)}
+.badge-flottant{position:absolute;left:-10px;bottom:22px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--ombre);display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;animation:flotte 5s ease-in-out infinite}
+.badge-flottant svg{color:var(--or);flex:0 0 20px}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- Bandeau confiance ---------- */
+.bandeau{background:var(--noir);color:#EFE9DF}
+.bandeau .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 20px}
+.bandeau div{display:flex;align-items:center;gap:10px;font-size:.86rem}
+.bandeau svg{color:var(--or);flex:0 0 20px}
+
+/* ---------- Produit vedette ---------- */
+.vedette{background:linear-gradient(135deg,var(--beige) 0%,#FBF7F1 60%,#fff 100%);position:relative;overflow:hidden}
+.vedette-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}
+.vedette-scene{position:relative;display:grid;place-items:center;padding:14px}
+.vedette-scene .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(199,167,100,.3),transparent 70%)}
+.livre-3d{position:relative;width:min(300px,76%);filter:drop-shadow(0 28px 44px rgba(14,14,14,.3));transform:perspective(1100px) rotateY(-16deg);transition:transform .6s var(--t)}
+.livre-3d:hover{transform:perspective(1100px) rotateY(-6deg) translateY(-8px)}
+.tel-mini{position:absolute;right:4%;bottom:2%;width:118px;filter:drop-shadow(0 18px 30px rgba(14,14,14,.26));animation:flotte 6s ease-in-out infinite}
+.liste-plus{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+.liste-plus li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem}
+.liste-plus svg{flex:0 0 22px;color:var(--or);margin-top:2px}
+.etiq{display:inline-block;background:var(--noir);color:var(--or-clair);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px;font-weight:600;margin-bottom:16px}
+
+/* ---------- Filtres catégories ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.filtre{padding:10px 20px;border-radius:999px;border:1px solid var(--ligne);background:#fff;font-size:.88rem;font-weight:600;color:var(--gris);transition:var(--t)}
+.filtre:hover{border-color:var(--or);color:var(--noir)}
+.filtre.on{background:var(--noir);border-color:var(--noir);color:#fff}
+
+/* ---------- Grille produits ---------- */
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
+.carte{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);display:flex;flex-direction:column;transition:transform var(--t),box-shadow var(--t);border:1px solid rgba(237,231,222,.9)}
+.carte:hover{transform:translateY(-7px);box-shadow:var(--ombre-forte)}
+.carte-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--beige);cursor:pointer}
+.carte-img img,.carte-img svg{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--t)}
+.carte:hover .carte-img img,.carte:hover .carte-img svg{transform:scale(1.06)}
+.cat-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--noir);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.voir{position:absolute;inset:auto 12px 12px auto;background:var(--noir);color:#fff;font-size:.78rem;font-weight:600;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:var(--t)}
+.carte:hover .voir{opacity:1;transform:none}
+.carte-corps{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.carte-corps p{color:var(--gris);font-size:.9rem;margin:0}
+/* ---------- Prix ---------- */
+.prix{font-size:1.15rem;font-weight:700;color:var(--noir);margin:0}
+.carte-corps .prix{font-size:1.15rem;font-weight:700;color:var(--noir)}
+.carte-actions{display:flex;gap:9px;margin-top:auto;padding-top:14px}
+.carte-actions .btn{padding:12px 18px;font-size:.88rem;flex:1}
+.lien-apres-paiement{display:block;margin-top:10px;font-size:.85rem;font-weight:600;color:#128c4b;text-decoration:underline;text-underline-offset:2px}
+.lien-apres-paiement:hover{color:#0b6e38}
+.lien-detail{border:1px solid var(--ligne);border-radius:999px;padding:12px 16px;font-size:.88rem;font-weight:600;transition:var(--t)}
+.lien-detail:hover{border-color:var(--or);color:var(--or)}
+
+/* ---------- Services ---------- */
+.serv-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.serv{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);border-top:3px solid var(--or);transition:var(--t)}
+.serv:hover{transform:translateY(-6px);box-shadow:var(--ombre-forte)}
+.serv-img{aspect-ratio:16/10;overflow:hidden;background:var(--beige)}
+.serv-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--t)}
+.serv:hover .serv-img img{transform:scale(1.06)}
+.serv-corps{padding:24px 24px 28px}
+.serv .ic{width:46px;height:46px;border-radius:12px;background:var(--beige);display:grid;place-items:center;color:var(--or);margin-bottom:14px}
+.serv p{font-size:.92rem;color:var(--gris);margin:0}
+
+/* ---------- Pourquoi ---------- */
+.pourquoi{background:var(--noir);color:#F3EEE6}
+.pourquoi h2{color:#fff}
+.pourquoi .lead{color:#BEB7AC}
+.pq-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:38px}
+.pq{background:rgba(255,255,255,.05);border:1px solid rgba(199,167,100,.26);border-radius:var(--r);padding:26px 22px;transition:var(--t)}
+.pq:hover{background:rgba(199,167,100,.1);transform:translateY(-6px)}
+.pq .ic{width:50px;height:50px;border-radius:14px;background:rgba(199,167,100,.16);display:grid;place-items:center;color:var(--or);margin-bottom:16px}
+.pq h3{color:#fff}
+.pq p{color:#BEB7AC;font-size:.9rem;margin:0}
+
+/* ---------- Étapes ---------- */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:34px;counter-reset:e}
+.etape{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:var(--ombre);position:relative}
+.etape::before{counter-increment:e;content:"0" counter(e);font-family:'Fraunces',serif;font-size:2.2rem;color:var(--or-clair);display:block;line-height:1;margin-bottom:10px}
+.etape p{font-size:.9rem;color:var(--gris);margin:0}
+
+/* ---------- Contact ---------- */
+.contact-bloc{background:linear-gradient(135deg,#fff,var(--beige));border-radius:26px;padding:clamp(28px,5vw,54px);box-shadow:var(--ombre);display:grid;grid-template-columns:.9fr 1.1fr .9fr;gap:36px;align-items:center;border:1px solid var(--ligne)}
+.contact-img{border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--beige)}
+.contact-img img{width:100%;height:100%;object-fit:cover;display:block}
+.contact-liste{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.contact-liste li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(14,14,14,.05);font-size:.92rem;font-weight:500}
+.contact-liste svg{color:var(--or);flex:0 0 22px}
+
+/* ---------- Pied de page ---------- */
+.pied{background:#0A0A0A;color:#B9B2A7;padding:56px 0 24px;font-size:.9rem}
+.pied-grille{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px}
+.pied h4{color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700}
+.pied ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pied a:hover{color:var(--or)}
+.pied .logo{color:#fff;margin-bottom:14px}
+.reseaux{display:flex;gap:10px;margin-top:16px}
+.reseaux a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;transition:var(--t)}
+.reseaux a:hover{background:var(--or);color:var(--noir);border-color:var(--or)}
+.pied-bas{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.82rem}
+.note-legale{font-size:.78rem;color:#6E685F;margin-top:10px}
+
+/* ---------- Panier ---------- */
+.panier{position:fixed;top:0;right:0;height:100dvh;width:min(92vw,400px);background:#fff;z-index:90;transform:translateX(102%);transition:transform .4s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column}
+.panier.on{transform:none}
+.panier-haut{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--ligne)}
+.panier-corps{flex:1;overflow-y:auto;padding:18px 20px;display:grid;gap:14px;align-content:start}
+.panier-vide{text-align:center;color:var(--gris);padding:48px 10px}
+.panier-vide svg{margin:0 auto 14px;color:var(--or-clair)}
+.ligne{display:flex;gap:12px;align-items:center;border:1px solid var(--ligne);border-radius:14px;padding:10px}
+.ligne .vign{width:62px;height:62px;border-radius:10px;overflow:hidden;flex:0 0 62px;background:var(--beige)}
+.ligne strong{font-size:.9rem;display:block;line-height:1.3}
+.ligne small{color:var(--gris);font-size:.76rem}
+.suppr{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--gris);transition:var(--t)}
+.suppr:hover{background:var(--beige);color:#B3261E}
+.panier-bas{padding:18px 20px;border-top:1px solid var(--ligne);background:var(--blanc-casse)}
+.panier-bas p{font-size:.8rem;color:var(--gris)}
+
+/* ---------- Fenêtre détail produit ---------- */
+.modale{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:var(--t)}
+.modale.on{opacity:1;visibility:visible}
+.modale-boite{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:90dvh;overflow-y:auto;box-shadow:var(--ombre-forte);transform:translateY(18px) scale(.98);transition:var(--t)}
+.modale.on .modale-boite{transform:none}
+.modale-grille{display:grid;grid-template-columns:1fr 1fr}
+.modale-visuel{background:var(--beige);aspect-ratio:1;position:relative}
+.modale-visuel img,.modale-visuel svg{width:100%;height:100%;object-fit:cover}
+.modale-texte{padding:30px 28px;position:relative}
+.fermer{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--ombre);display:grid;place-items:center;z-index:2}
+.modale-texte ul{padding-left:18px;margin:0 0 20px;color:var(--gris);font-size:.92rem;display:grid;gap:7px}
+
+/* ---------- WhatsApp flottant ---------- */
+.wa-flottant{position:fixed;right:16px;bottom:16px;z-index:65;display:flex;align-items:center;gap:10px;background:#1FA855;color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:0 14px 30px rgba(31,168,85,.4);transition:var(--t)}
+.wa-flottant:hover{transform:translateY(-3px);background:#178643}
+.wa-flottant::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(31,168,85,.5);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+
+/* ---------- Notification ---------- */
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--noir);color:#fff;padding:13px 22px;border-radius:999px;font-size:.88rem;font-weight:600;z-index:100;opacity:0;visibility:hidden;transition:var(--t);box-shadow:var(--ombre-forte)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- Apparition au défilement ---------- */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rev.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rev{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .heros-grille,.vedette-grille,.contact-bloc{grid-template-columns:1fr}
+  .contact-img{aspect-ratio:16/10}
+  .heros-visuel{order:-1}
+  .pied-grille{grid-template-columns:1fr 1fr}
+  .bandeau .wrap{grid-template-columns:1fr 1fr;gap:14px}
+  .modale-grille{grid-template-columns:1fr}
+  .modale-visuel{aspect-ratio:16/10}
+}
+@media(max-width:860px){
+  .menu,.wa-entete{display:none}
+  .burger{display:grid}
+  .outils{margin-left:auto}
+}
+@media(max-width:560px){
+  .nav{height:62px}
+  .heros-btns .btn{flex:1 1 100%}
+  .grille{grid-template-columns:1fr;gap:20px}
+  .pied-grille{grid-template-columns:1fr}
+  .wa-flottant span{display:none}
+  .wa-flottant{padding:15px;border-radius:50%}
+  .tel-mini{width:88px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRE D'ANNONCE ============ -->
+<div class="annonce">Paiement par <b>Wave</b>, <b>Orange Money</b> et <b>MTN MoMo</b> · Livraison numérique immédiate après commande</div>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete" id="entete">
+  <div class="wrap nav">
+    <a href="#accueil" class="logo" aria-label="NOVA DIGITAL, accueil">
+      <!-- MUSE AI : remplacer ce monogramme par le logo officiel -->
+      <svg class="logo-m" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E0E0E"/><path d="M12 28V12l16 16V12" stroke="#C7A764" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NOVA <span>DIGITAL</span>
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#accueil" class="actif">Accueil</a>
+      <a href="#services">Nos services</a>
+      <a href="#produits">Nos produits</a>
+      <a href="#ebooks">E-books</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="outils">
+      <button class="icone-btn" id="ouvrir-panier" aria-label="Ouvrir le panier">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="pastille" id="pastille" aria-live="polite">0</span>
+      </button>
+      <a class="btn btn-wa wa-entete" id="wa-entete" href="#" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4m4.5 10.2c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3"/></svg>
+        WhatsApp
+      </a>
+      <button class="icone-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENU MOBILE ============ -->
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-label="Menu mobile">
+  <div class="tiroir-haut">
+    <span class="logo">NOVA <span>DIGITAL</span></span>
+    <button class="icone-btn" id="fermer-tiroir" aria-label="Fermer le menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Navigation mobile">
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Nos services</a>
+    <a href="#produits">Nos produits</a>
+    <a href="#ebooks">E-books</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-wa btn-bloc wa-lien" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+</aside>
+
+<!-- ============ HÉROS ============ -->
+<main id="accueil">
+<section class="heros">
+  <div class="wrap heros-grille">
+    <div class="rev">
+      <span class="sur">Agence numérique · Afrique francophone</span>
+      <h1>Donne une nouvelle <em>dimension</em> à ton business.</h1>
+      <p class="lead">Découvre nos solutions digitales pour vendre en ligne, attirer des clients et développer ton activité.</p>
+      <div class="heros-btns">
+        <a href="#produits" class="btn btn-or">Découvrir nos produits
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn btn-wa wa-lien" target="_blank" rel="noopener">Nous contacter sur WhatsApp</a>
+      </div>
+      <div class="preuve">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Boutiques, sites web, vidéos publicitaires et e-books, livrés en numérique.
+      </div>
+    </div>
+    <div class="heros-visuel rev">
+      <img class="cadre" src="images/hero-boutique.jpg" alt="Boutique en ligne NOVA DIGITAL">
+      <div class="badge-flottant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.4 5.5L20 9.6l-4 4 1 6-5-2.8L7 19.6l1-6-4-4 5.6-1.1z"/></svg>
+        Design premium, mobile d'abord
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDEAU ============ -->
+<section class="bandeau">
+  <div class="wrap">
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Livraison 100 % numérique</div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg> Wave, Orange Money, MTN MoMo</div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg> Accompagnement après livraison</div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 11 2 2 4-4"/></svg> Échanges directs sur WhatsApp</div>
+  </div>
+</section>
+
+<!-- ============ PRODUIT VEDETTE : E-BOOK WHATSAPP BUSINESS ============ -->
+<section class="sect vedette" id="vedette">
+  <div class="wrap vedette-grille">
+    <div class="vedette-scene rev">
+      <span class="halo" aria-hidden="true"></span>
+      <!-- COUVERTURE RÉELLE DE L'E-BOOK (images/cover-whatsapp.jpg) -->
+      <div class="livre-3d">
+        <img src="images/cover-whatsapp.jpg" alt="Couverture de l'e-book Vendre sur WhatsApp Business">
+      </div>
+      <!-- Smartphone WhatsApp Business (démonstration) -->
+      <div class="tel-mini" aria-hidden="true">
+        <svg viewBox="0 0 120 240">
+          <rect width="120" height="240" rx="18" fill="#0E0E0E"/>
+          <rect x="6" y="6" width="108" height="228" rx="13" fill="#ECE5DD"/>
+          <rect x="6" y="6" width="108" height="34" rx="13" fill="#1FA855"/>
+          <circle cx="24" cy="24" r="9" fill="#FAF8F5"/>
+          <rect x="40" y="18" width="48" height="5" rx="2.5" fill="#FAF8F5"/>
+          <rect x="40" y="28" width="30" height="4" rx="2" fill="#CDEBD8"/>
+          <rect x="14" y="52" width="62" height="22" rx="8" fill="#FFFFFF"/>
+          <rect x="42" y="84" width="62" height="22" rx="8" fill="#D9FDD3"/>
+          <rect x="14" y="116" width="74" height="30" rx="8" fill="#FFFFFF"/>
+          <rect x="34" y="156" width="70" height="22" rx="8" fill="#D9FDD3"/>
+          <rect x="14" y="192" width="92" height="24" rx="12" fill="#FFFFFF"/>
+          <circle cx="96" cy="204" r="9" fill="#1FA855"/>
+        </svg>
+      </div>
+    </div>
+    <div class="rev">
+      <span class="etiq">Produit vedette</span>
+      <h2>Vendre sur WhatsApp Business</h2>
+      <p class="lead">Apprends à transformer WhatsApp Business en un véritable outil de vente, à présenter tes produits et à convertir tes contacts en clients.</p>
+      <ul class="liste-plus">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Présentation professionnelle de tes produits.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Organisation de ton catalogue.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Techniques pour attirer des clients.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Conseils pour améliorer tes ventes.</li>
+      </ul>
+      <p class="prix">10 000 F CFA</p>
+      <div class="heros-btns" style="margin:0">
+        <!-- LIEN D'ACHAT : à compléter par Muse AI (config : produits[5].lienAchat) -->
+        <a href="#" class="btn btn-or js-acheter" data-id="ebook-whatsapp" data-source="vedette">Acheter maintenant</a>
+        <button class="btn btn-ligne js-detail" data-id="ebook-whatsapp">Voir le détail</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOS SERVICES ============ -->
+<section class="sect" id="services">
+  <div class="wrap">
+    <div class="rev" style="max-width:720px">
+      <span class="sur">Nos services</span>
+      <h2>Tout ce qu'il te faut pour vendre en ligne</h2>
+      <p class="lead">De la création de ta boutique à tes vidéos publicitaires, on construit ta présence numérique étape par étape.</p>
+    </div>
+    <div class="serv-grille rev" style="margin-top:34px">
+      <article class="serv">
+        <div class="serv-img"><img src="images/service-boutique.jpg" alt="Femme avec des sacs de shopping qui regarde son téléphone" loading="lazy"></div>
+        <div class="serv-corps">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Création de boutiques en ligne</h3>
+        <p>Une boutique animée, rapide et élégante, pensée pour transformer tes visiteurs en clients.</p>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><img src="images/service-site.jpg" alt="Personne qui utilise un ordinateur portable" loading="lazy"></div>
+        <div class="serv-corps">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>Création de sites web</h3>
+        <p>Un site professionnel que tu partages avec un simple lien, sur WhatsApp ou sur tes réseaux.</p>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><img src="images/service-video.jpg" alt="Caméra vidéo professionnelle en cours de tournage" loading="lazy"></div>
+        <div class="serv-corps">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m22 8-6 4 6 4z"/></svg></div>
+        <h3>Vidéos publicitaires</h3>
+        <p>Des vidéos courtes et percutantes pour mettre tes produits en valeur sur les réseaux.</p>
+        </div>
+      </article>
+      <article class="serv">
+        <div class="serv-img"><img src="images/service-accompagnement.jpg" alt="Femme souriante avec un casque qui parle au téléphone" loading="lazy"></div>
+        <div class="serv-corps">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Accompagnement numérique</h3>
+        <p>Des conseils concrets pour organiser ton catalogue, publier et vendre régulièrement.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRILLE PRODUITS ============ -->
+<section class="sect" id="produits" style="background:#fff">
+  <div class="wrap">
+    <div class="rev" style="max-width:720px">
+      <span class="sur">Nos produits</span>
+      <h2>La boutique NOVA DIGITAL</h2>
+      <p class="lead">Choisis la solution qui correspond à ton activité. Ajoute-la à ton panier ou commande directement.</p>
+    </div>
+    <div class="filtres rev" role="tablist" aria-label="Catégories de produits">
+      <button class="filtre on" data-cat="tous" role="tab" aria-selected="true">Tous les produits</button>
+      <button class="filtre" data-cat="boutique" role="tab" aria-selected="false">Boutiques &amp; sites</button>
+      <button class="filtre" data-cat="video" role="tab" aria-selected="false">Vidéos publicitaires</button>
+      <button class="filtre" data-cat="reseaux" role="tab" aria-selected="false">Réseaux sociaux</button>
+      <button class="filtre" data-cat="ebook" role="tab" aria-selected="false">E-books</button>
+    </div>
+    <!-- La grille est générée depuis NOVA_CONFIG.produits -->
+    <div class="grille" id="grille-produits"></div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION E-BOOKS ============ -->
+<section class="sect" id="ebooks" style="background:linear-gradient(180deg,var(--beige),var(--blanc-casse))">
+  <div class="wrap">
+    <div class="rev" style="max-width:720px">
+      <span class="sur">Collection d'e-books</span>
+      <h2>Trois guides pour passer à l'action</h2>
+      <p class="lead">Une collection cohérente, écrite pour les entrepreneurs qui veulent vendre en ligne dès maintenant.</p>
+    </div>
+    <div class="grille" id="grille-ebooks" style="margin-top:32px"></div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI NOVA DIGITAL ============ -->
+<section class="sect pourquoi">
+  <div class="wrap">
+    <div class="rev" style="max-width:720px">
+      <span class="sur">Nos engagements</span>
+      <h2>Pourquoi choisir NOVA DIGITAL ?</h2>
+      <p class="lead">Une approche simple : des outils modernes, bien présentés, adaptés à ton activité, avec un accompagnement humain.</p>
+    </div>
+    <div class="pq-grille rev">
+      <article class="pq">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Des solutions modernes</h3>
+        <p>Des designs actuels, rapides et fluides, pensés d'abord pour le téléphone.</p>
+      </article>
+      <article class="pq">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 3.5-4 3 3L17 9"/></svg></div>
+        <h3>Des présentations professionnelles</h3>
+        <p>Tes produits sont mis en scène pour inspirer confiance dès le premier regard.</p>
+      </article>
+      <article class="pq">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Des services adaptés aux entrepreneurs</h3>
+        <p>Des formats simples à mettre en place, même si tu démarres seul ton activité.</p>
+      </article>
+      <article class="pq">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Un accompagnement numérique</h3>
+        <p>On reste joignable sur WhatsApp pour répondre à tes questions après la livraison.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section class="sect">
+  <div class="wrap">
+    <div class="rev" style="max-width:720px">
+      <span class="sur">Comment ça marche</span>
+      <h2>De ta commande à ta mise en ligne</h2>
+    </div>
+    <div class="etapes rev">
+      <article class="etape"><h3>Tu choisis</h3><p>Sélectionne le produit ou le service qui correspond à ton besoin.</p></article>
+      <article class="etape"><h3>Tu commandes</h3><p>Ajoute au panier ou écris-nous directement sur WhatsApp.</p></article>
+      <article class="etape"><h3>On crée</h3><p>On prépare ta boutique, ton site ou tes vidéos avec tes éléments.</p></article>
+      <article class="etape"><h3>Tu vends</h3><p>Tu reçois ton lien ou tes fichiers, prêts à partager à tes clients.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sect" id="contact" style="background:#fff">
+  <div class="wrap">
+    <div class="contact-bloc rev">
+      <div class="contact-img"><img src="images/contact-whatsapp.jpg" alt="Femme souriante en conversation sur son téléphone" loading="lazy"></div>
+      <div>
+        <span class="sur">Contact</span>
+        <h2>Parlons de ton projet</h2>
+        <p class="lead">Écris-nous sur WhatsApp : on répond à tes questions et on te conseille le produit le plus adapté à ton activité.</p>
+        <a href="#" class="btn btn-wa wa-lien" target="_blank" rel="noopener" style="margin-top:8px">Démarrer la discussion</a>
+      </div>
+      <ul class="contact-liste">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4"/></svg> <span id="affiche-wa">WhatsApp</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Réponse pendant les heures d'ouverture</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg> Paiement Wave, Orange Money, MTN MoMo</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg> <span id="affiche-tiktok">TikTok</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <span class="logo">
+          <svg class="logo-m" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1A1A1A"/><path d="M12 28V12l16 16V12" stroke="#C7A764" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          NOVA <span>DIGITAL</span>
+        </span>
+        <p>Boutiques en ligne, sites web, vidéos publicitaires et produits numériques pour les entrepreneurs d'Afrique francophone.</p>
+        <div class="reseaux">
+          <a href="#" id="lien-tiktok" target="_blank" rel="noopener" aria-label="TikTok NOVA DIGITAL"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h-3v12.3a2.7 2.7 0 1 1-2.2-2.7V9.5A5.8 5.8 0 1 0 16 15.3V9.8a7 7 0 0 0 4 1.3V8a4.1 4.1 0 0 1-4-4"/></svg></a>
+          <a href="#" class="wa-lien" target="_blank" rel="noopener" aria-label="WhatsApp NOVA DIGITAL"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Nos services</a></li>
+          <li><a href="#produits">Nos produits</a></li>
+          <li><a href="#ebooks">E-books</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nos produits</h4>
+        <ul id="pied-produits"></ul>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#confidentialite">Politique de confidentialité</a></li>
+          <li><a href="#cgv">Conditions générales de vente</a></li>
+          <li><a href="#" class="wa-lien" target="_blank" rel="noopener">Contact WhatsApp</a></li>
+        </ul>
+        <p class="note-legale" id="mentions">Mentions légales : raison sociale, adresse et numéro d'enregistrement à compléter.</p>
+        <p class="note-legale" id="confidentialite">Politique de confidentialité : texte à compléter.</p>
+        <p class="note-legale" id="cgv">Conditions générales de vente : texte à compléter.</p>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee"></span> NOVA DIGITAL. Tous droits réservés.</span>
+      <span>Paiement mobile : Wave · Orange Money · MTN MoMo</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PANIER ============ -->
+<aside class="panier" id="panier" aria-label="Panier">
+  <div class="panier-haut">
+    <strong>Ton panier</strong>
+    <button class="icone-btn" id="fermer-panier" aria-label="Fermer le panier">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="panier-corps" id="panier-corps"></div>
+  <div class="panier-bas">
+    <!-- PAIEMENT : aucune passerelle connectée. Muse AI branchera ici les liens de paiement. -->
+    <a href="#" class="btn btn-wa btn-bloc wa-lien" id="commander-wa" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <p style="margin:12px 0 0">Le paiement se finalise avec notre équipe (Wave, Orange Money, MTN MoMo).</p>
+  </div>
+</aside>
+
+<!-- ============ FENÊTRE DÉTAIL PRODUIT ============ -->
+<div class="modale" id="modale" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+  <div class="modale-boite">
+    <div class="modale-grille">
+      <div class="modale-visuel" id="modale-visuel"></div>
+      <div class="modale-texte">
+        <button class="fermer" id="fermer-modale" aria-label="Fermer la fenêtre">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <span class="sur" id="modale-cat"></span>
+        <h2 id="modale-titre" style="font-size:1.6rem"></h2>
+        <p class="lead" id="modale-desc"></p>
+        <p class="prix" id="modale-prix"></p>
+        <ul id="modale-points"></ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#" class="btn btn-or js-acheter" id="modale-acheter">Acheter</a>
+          <button class="btn btn-ligne" id="modale-panier">Ajouter au panier</button>
+        </div>
+        <a href="#" class="lien-apres-paiement" id="modale-apres-paiement" target="_blank" rel="noopener" style="display:none">Après ton paiement, clique ici pour continuer ta commande sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHATSAPP FLOTTANT ============ -->
+<a href="#" class="wa-flottant wa-lien" target="_blank" rel="noopener" aria-label="Contacter NOVA DIGITAL sur WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.3-.4A8 8 0 0 1 12 4m4.5 10.2c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===========================================================
+   NOVA DIGITAL — CONFIGURATION CENTRALISÉE
+   MUSE AI : tout se modifie ici (textes, images, liens d'achat).
+   - lienAchat : laisser "" tant que le lien n'est pas fourni.
+   - image     : chemin du visuel réel. Si vide, un visuel de
+                 démonstration SVG est affiché automatiquement.
+   - prix       : prix affiché sur la carte, dans la modale et dans la vedette.
+   =========================================================== */
+const NOVA_CONFIG = {
+  marque: "NOVA DIGITAL",
+
+  /* --- Contact : remplacer par le vrai numéro au format international, sans + --- */
+  whatsapp: {
+    numero: "22554303343",
+    message: "Bonjour NOVA DIGITAL, je souhaite avoir des informations sur vos produits et services.",
+    affichage: "WhatsApp : +225 54 30 33 43"
+  },
+
+  /* --- Réseaux sociaux --- */
+  reseaux: {
+    tiktok: "https://www.tiktok.com/@novadigital57",
+    tiktokAffichage: "TikTok : @novadigital57",
+    youtube: ""   /* à compléter */
+  },
+
+  /* --- Catalogue : 8 produits, avec prix --- */
+  produits: [
+    {
+      id: "boutique-animee",
+      prix: "150 000 F CFA",
+      nom: "Ta boutique en ligne professionnelle",
+      categorie: "boutique",
+      etiquette: "Boutique",
+      description: "Lance ta propre boutique en ligne avec un design moderne, des animations élégantes et une expérience professionnelle sur téléphone et ordinateur. <a href='https://thriving-bombolone-78b0e5.netlify.app/' target='_blank' rel='noopener'>Voir un exemple : la boutique KINETIK</a>",
+      points: [
+        "Design moderne et animations élégantes",
+        "Affichage parfait sur téléphone et ordinateur",
+        "Catalogue organisé par catégories",
+        "Boutons de commande reliés à ton WhatsApp"
+      ],
+      /* EMPLACEMENT IMAGE : capture réelle de la boutique KINETIK à fournir
+         exemple : "images/kinetik-boutique.jpg" */
+      image: "images/kinetik-accueil.jpg",
+      demo: "demoBoutique",
+      alt: "Présentation d'une boutique en ligne animée",
+      lienAchat: "https://www.lokci.me/r?s=1a697a120ac4",   /* LIEN D'ACHAT 1 — à compléter */
+      apresPaiement: "https://wa.me/22554303343?text=Bonjour%20Nova%20Digital%2C%20je%20viens%20de%20payer%20pour%20une%20boutique%20en%20ligne%20anim%C3%A9e."
+    },
+    {
+      id: "site-simple",
+      prix: "50 000 F CFA",
+      nom: "Site simple à partager",
+      categorie: "boutique",
+      etiquette: "Site web",
+      description: "Présente ton activité avec un site moderne, accessible grâce à un simple lien que tu peux partager partout.",
+      points: [
+        "Un seul lien à partager sur WhatsApp et les réseaux",
+        "Présentation claire de ton activité",
+        "Bouton de contact direct",
+        "Chargement rapide sur mobile"
+      ],
+      image: "images/kinetik-collection.jpg",            /* EMPLACEMENT IMAGE : site affiché sur smartphone */
+      demo: "demoSite",
+      alt: "Site professionnel affiché sur un smartphone",
+      lienAchat: "https://www.lokci.me/r?s=8dd3010b0a83",   /* LIEN D'ACHAT 2 — à compléter */
+      apresPaiement: "https://wa.me/22554303343?text=Bonjour%20Nova%20Digital%2C%20je%20viens%20de%20payer%20pour%20un%20site%20simple."
+    },
+    {
+      id: "pack-5-videos",
+      prix: "3 000 F CFA",
+      nom: "Pack 5 vidéos publicitaires",
+      categorie: "video",
+      etiquette: "Vidéos",
+      description: "Fais découvrir tes produits avec cinq vidéos publicitaires captivantes et professionnelles.",
+      points: [
+        "Cinq vidéos courtes prêtes à publier",
+        "Format vertical adapté aux réseaux",
+        "Mise en valeur de tes articles",
+        "Montage dynamique et soigné"
+      ],
+      image: "images/videos-5.jpg",            /* EMPLACEMENT IMAGE : montage vêtements, chaussures, montres, accessoires */
+      demo: "demoVideos5",
+      alt: "Montage publicitaire de vêtements, chaussures, montres et accessoires",
+      lienAchat: "https://www.lokci.me/r?s=acc514493b2f",   /* LIEN D'ACHAT 3 — à compléter */
+      apresPaiement: "https://wa.me/22554303343?text=Bonjour%20Nova%20Digital%2C%20je%20viens%20de%20payer%20pour%20le%20pack%20de%205%20vid%C3%A9os%20publicitaires."
+    },
+    {
+      id: "pack-3-videos",
+      prix: "15 000 F CFA",
+      nom: "Pack 3 vidéos publicitaires",
+      categorie: "video",
+      etiquette: "Vidéos",
+      description: "Attire l'attention de tes clients avec trois vidéos publicitaires conçues pour mettre tes produits en valeur.",
+      points: [
+        "Trois vidéos publicitaires soignées",
+        "Idéal pour lancer une nouveauté",
+        "Format vertical prêt à publier",
+        "Rythme pensé pour capter l'attention"
+      ],
+      image: "images/videos-3.jpg",            /* EMPLACEMENT IMAGE : création publicitaire élégante pour une boutique */
+      demo: "demoVideos3",
+      alt: "Création publicitaire élégante pour une boutique",
+      lienAchat: "https://www.lokci.me/r?s=9e43e54bd2a0",   /* LIEN D'ACHAT 4 — à compléter */
+      apresPaiement: "https://wa.me/22554303343?text=Bonjour%20Nova%20Digital%2C%20je%20viens%20de%20payer%20pour%20le%20pack%20de%203%20vid%C3%A9os%20publicitaires."
+    },
+    {
+      id: "pack-youtube-tiktok",
+      prix: "10 000 F CFA",
+      nom: "Pack YouTube et TikTok",
+      categorie: "reseaux",
+      etiquette: "Réseaux",
+      description: "Développe ta présence numérique avec un accompagnement autour de YouTube et TikTok pour donner plus de visibilité à ta boutique.",
+      points: [
+        "Accompagnement sur YouTube et TikTok",
+        "Conseils de publication réguliers",
+        "Mise en avant de ta boutique",
+        "Bonnes pratiques de contenu vidéo"
+      ],
+      /* EMPLACEMENT IMAGE : capture réelle du compte TikTok @novadigital57 à fournir */
+      image: "images/compte-tiktok.jpg",
+      demo: "demoReseaux",
+      alt: "Présentation visuelle YouTube et TikTok",
+      lienAchat: "https://www.lokci.me/r?s=fd016ac27a48",   /* LIEN D'ACHAT 5 — à compléter */
+      apresPaiement: "https://wa.me/22554303343?text=Bonjour%20Nova%20Digital%2C%20je%20viens%20de%20payer%20pour%20le%20compte%20YouTube%20mon%C3%A9tis%C3%A9%20%2B%20TikTok."
+    },
+    {
+      id: "ebook-whatsapp",
+      prix: "10 000 F CFA",
+      nom: "E-book : Vendre sur WhatsApp Business",
+      categorie: "ebook",
+      etiquette: "E-book",
+      description: "Apprends à transformer WhatsApp Business en un véritable outil de vente, à présenter tes produits et à convertir tes contacts en clients.",
+      points: [
+        "Présentation professionnelle de tes produits",
+        "Organisation de ton catalogue",
+        "Techniques pour attirer des clients",
+        "Conseils pour améliorer tes ventes"
+      ],
+      image: "images/cover-whatsapp.jpg",            /* EMPLACEMENT IMAGE : couverture e-book WhatsApp Business */
+      demo: "demoEbookWa",
+      alt: "Couverture de l'e-book Vendre sur WhatsApp Business",
+      lienAchat: "https://www.lokci.me/r?s=bd66d3dcef2a"   /* LIEN D'ACHAT 6 — à compléter */
+    },
+    {
+      id: "ebook-vendre-en-ligne",
+      prix: "10 000 F CFA",
+      nom: "E-book : Comment vendre en ligne",
+      categorie: "ebook",
+      etiquette: "E-book",
+      description: "Découvre les étapes concrètes pour installer ton activité sur Internet, présenter tes produits et recevoir tes premières commandes.",
+      points: [
+        "Choisir ce que tu vends et à qui",
+        "Préparer tes photos et tes descriptions",
+        "Organiser tes commandes et ta livraison",
+        "Fidéliser tes clients sur la durée"
+      ],
+      image: "images/cover-vendre-en-ligne.jpg",            /* EMPLACEMENT IMAGE : couverture e-book Comment vendre en ligne */
+      demo: "demoEbookVente",
+      alt: "Couverture de l'e-book Comment vendre en ligne",
+      lienAchat: "https://www.lokci.me/r?s=e7113c79484d"   /* LIEN D'ACHAT 7 — à compléter */
+    },
+    {
+      id: "ebook-createur-30j",
+      prix: "10 000 F CFA",
+      nom: "E-book : Vos premiers revenus de créateur en 30 jours",
+      categorie: "ebook",
+      etiquette: "E-book",
+      description: "Un plan sur 30 jours pour créer du contenu, construire ton audience et commencer à gagner tes premiers revenus de créateur.",
+      points: [
+        "Un plan d'action jour après jour",
+        "Idées de contenu simples à produire",
+        "Construire une audience fidèle",
+        "Transformer ton audience en revenus"
+      ],
+      image: "images/cover-revenus-createur.jpg",            /* EMPLACEMENT IMAGE : couverture e-book Premiers revenus de créateur */
+      demo: "demoEbookCreateur",
+      alt: "Couverture de l'e-book Vos premiers revenus de créateur en 30 jours",
+      lienAchat: "https://www.lokci.me/r?s=e085672351f8"   /* LIEN D'ACHAT 8 — à compléter */
+    }
+  ]
+};
+
+/* ===========================================================
+   VISUELS DE DÉMONSTRATION (SVG originaux, sans texte anglais)
+   Remplacés automatiquement dès qu'une "image" est renseignée.
+   =========================================================== */
+const DEMOS = {
+  demoBoutique:`<svg viewBox="0 0 400 300" role="img" aria-label="Boutique en ligne animée"><rect width="400" height="300" fill="#FAF8F5"/><circle cx="340" cy="60" r="80" fill="#C7A764" opacity=".13"/><rect x="40" y="46" width="236" height="170" rx="10" fill="#0E0E0E"/><rect x="47" y="53" width="222" height="156" rx="6" fill="#fff"/><rect x="47" y="53" width="222" height="20" rx="6" fill="#F2EBE1"/><circle cx="58" cy="63" r="3" fill="#C7A764"/><rect x="60" y="86" width="96" height="9" rx="4" fill="#0E0E0E"/><rect x="60" y="102" width="66" height="6" rx="3" fill="#C9C3B9"/><rect x="60" y="118" width="58" height="18" rx="9" fill="#C7A764"/><rect x="168" y="86" width="92" height="62" rx="7" fill="#F2EBE1"/><circle cx="196" cy="110" r="10" fill="#C7A764" opacity=".6"/><path d="M178 140l18-20 14 16 12-12 18 24z" fill="#C7A764" opacity=".45"/><rect x="60" y="150" width="60" height="46" rx="6" fill="#FAF8F5" stroke="#EDE7DE"/><rect x="128" y="150" width="60" height="46" rx="6" fill="#FAF8F5" stroke="#EDE7DE"/><rect x="196" y="156" width="64" height="40" rx="6" fill="#FAF8F5" stroke="#EDE7DE"/><rect x="128" y="216" width="60" height="8" rx="3" fill="#0E0E0E"/><rect x="100" y="224" width="116" height="7" rx="3" fill="#0E0E0E"/><rect x="286" y="104" width="78" height="148" rx="14" fill="#0E0E0E"/><rect x="291" y="109" width="68" height="138" rx="10" fill="#fff"/><rect x="298" y="120" width="54" height="40" rx="6" fill="#F2EBE1"/><rect x="298" y="168" width="38" height="7" rx="3" fill="#0E0E0E"/><rect x="298" y="182" width="52" height="5" rx="2" fill="#C9C3B9"/><rect x="298" y="196" width="54" height="18" rx="9" fill="#0E0E0E"/><rect x="298" y="222" width="24" height="18" rx="4" fill="#FAF8F5" stroke="#EDE7DE"/><rect x="328" y="222" width="24" height="18" rx="4" fill="#FAF8F5" stroke="#EDE7DE"/></svg>`,
+  demoSite:`<svg viewBox="0 0 400 300" role="img" aria-label="Site professionnel sur smartphone"><rect width="400" height="300" fill="#F2EBE1"/><circle cx="90" cy="230" r="96" fill="#fff" opacity=".65"/><rect x="152" y="26" width="118" height="230" rx="20" fill="#0E0E0E"/><rect x="159" y="33" width="104" height="216" rx="15" fill="#fff"/><rect x="190" y="40" width="42" height="6" rx="3" fill="#0E0E0E"/><rect x="169" y="58" width="84" height="54" rx="8" fill="#C7A764" opacity=".25"/><circle cx="194" cy="84" r="12" fill="#C7A764" opacity=".7"/><rect x="169" y="122" width="62" height="9" rx="4" fill="#0E0E0E"/><rect x="169" y="138" width="84" height="6" rx="3" fill="#C9C3B9"/><rect x="169" y="150" width="70" height="6" rx="3" fill="#C9C3B9"/><rect x="169" y="168" width="84" height="22" rx="11" fill="#0E0E0E"/><rect x="190" y="176" width="42" height="6" rx="3" fill="#C7A764"/><rect x="169" y="200" width="38" height="34" rx="6" fill="#FAF8F5" stroke="#EDE7DE"/><rect x="215" y="200" width="38" height="34" rx="6" fill="#FAF8F5" stroke="#EDE7DE"/><g stroke="#C7A764" stroke-width="2" fill="none"><path d="M290 96h58M290 112h40"/></g><circle cx="312" cy="150" r="26" fill="#fff"/><path d="M304 150h16M314 143l7 7-7 7" stroke="#C7A764" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  demoVideos5:`<svg viewBox="0 0 400 300" role="img" aria-label="Montage publicitaire de vêtements, chaussures, montres et accessoires"><rect width="400" height="300" fill="#0E0E0E"/><g opacity=".9"><rect x="18" y="40" width="104" height="146" rx="10" fill="#1E1C19"/><path d="M44 96c0-9 8-14 16-14s16 5 16 14v46H44z" fill="#C7A764" opacity=".8"/><path d="M44 96l-12 8 7 12 9-6M92 96l12 8-7 12-9-6" fill="#C7A764" opacity=".55"/><rect x="134" y="40" width="104" height="146" rx="10" fill="#1E1C19"/><path d="M158 140c12-6 20-18 26-30 10 2 14 10 24 14 12 5 18 6 18 14v10h-68z" fill="#E6D4AB" opacity=".85"/><rect x="250" y="40" width="104" height="146" rx="10" fill="#1E1C19"/><circle cx="302" cy="110" r="28" fill="none" stroke="#C7A764" stroke-width="5"/><path d="M302 94v16l11 7" stroke="#C7A764" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="292" y="62" width="20" height="20" rx="5" fill="#C7A764" opacity=".6"/><rect x="292" y="138" width="20" height="20" rx="5" fill="#C7A764" opacity=".6"/></g><rect x="18" y="200" width="104" height="60" rx="10" fill="#1E1C19"/><path d="M48 218l18 12-18 12z" fill="#C7A764"/><rect x="134" y="200" width="220" height="60" rx="10" fill="#1E1C19"/><rect x="152" y="218" width="120" height="8" rx="4" fill="#C7A764"/><rect x="152" y="234" width="80" height="6" rx="3" fill="#6E685F"/><g fill="#C7A764"><circle cx="312" cy="230" r="5"/><circle cx="328" cy="230" r="5"/><circle cx="344" cy="230" r="5"/></g></svg>`,
+  demoVideos3:`<svg viewBox="0 0 400 300" role="img" aria-label="Création publicitaire élégante pour une boutique"><rect width="400" height="300" fill="#FAF8F5"/><circle cx="200" cy="150" r="118" fill="#C7A764" opacity=".12"/><rect x="48" y="58" width="92" height="184" rx="12" fill="#0E0E0E"/><rect x="54" y="64" width="80" height="172" rx="8" fill="#F2EBE1"/><path d="M70 170l20-24 16 18 12-12 16 22z" fill="#C7A764" opacity=".55"/><circle cx="82" cy="104" r="12" fill="#C7A764" opacity=".65"/><rect x="154" y="34" width="92" height="232" rx="12" fill="#0E0E0E"/><rect x="160" y="40" width="80" height="220" rx="8" fill="#fff"/><rect x="172" y="72" width="56" height="70" rx="8" fill="#F2EBE1"/><circle cx="200" cy="107" r="16" fill="#C7A764" opacity=".6"/><rect x="172" y="156" width="48" height="8" rx="4" fill="#0E0E0E"/><rect x="172" y="172" width="56" height="6" rx="3" fill="#C9C3B9"/><rect x="172" y="192" width="56" height="20" rx="10" fill="#0E0E0E"/><path d="M194 198l12 6-12 6z" fill="#C7A764"/><rect x="260" y="58" width="92" height="184" rx="12" fill="#0E0E0E"/><rect x="266" y="64" width="80" height="172" rx="8" fill="#F2EBE1"/><circle cx="306" cy="150" r="22" fill="#fff"/><path d="M300 141l16 9-16 9z" fill="#C7A764"/></svg>`,
+  demoReseaux:`<svg viewBox="0 0 400 300" role="img" aria-label="Présentation visuelle YouTube et TikTok"><rect width="400" height="300" fill="#FAF8F5"/><circle cx="330" cy="70" r="86" fill="#C7A764" opacity=".13"/><rect x="34" y="60" width="160" height="180" rx="14" fill="#fff" stroke="#EDE7DE"/><rect x="34" y="60" width="160" height="46" rx="14" fill="#0E0E0E"/><rect x="52" y="78" width="46" height="10" rx="5" fill="#C7A764"/><rect x="52" y="124" width="124" height="60" rx="8" fill="#F2EBE1"/><circle cx="114" cy="154" r="18" fill="#fff"/><path d="M108 146l14 8-14 8z" fill="#0E0E0E"/><rect x="52" y="196" width="80" height="8" rx="4" fill="#0E0E0E"/><rect x="52" y="212" width="110" height="6" rx="3" fill="#C9C3B9"/><rect x="214" y="40" width="150" height="220" rx="18" fill="#0E0E0E"/><rect x="221" y="47" width="136" height="206" rx="13" fill="#141414"/><circle cx="289" cy="104" r="26" fill="#C7A764" opacity=".25"/><path d="M296 86v26a10 10 0 1 1-8-9.8V96a16 16 0 0 0 10 3.4V92a9 9 0 0 1-6-6z" fill="#C7A764"/><rect x="243" y="150" width="92" height="7" rx="3" fill="#6E685F"/><rect x="243" y="166" width="66" height="7" rx="3" fill="#3C3831"/><g fill="#C7A764" opacity=".8"><circle cx="332" cy="196" r="7"/><circle cx="332" cy="218" r="7"/><circle cx="332" cy="240" r="7"/></g><rect x="243" y="228" width="60" height="18" rx="9" fill="#C7A764"/></svg>`,
+  demoEbookWa:`<svg viewBox="0 0 400 300" role="img" aria-label="Couverture de l'e-book Vendre sur WhatsApp Business"><rect width="400" height="300" fill="#F2EBE1"/><circle cx="300" cy="80" r="92" fill="#C7A764" opacity=".18"/><g transform="translate(78 26)"><rect x="14" y="0" width="172" height="250" rx="5" fill="#121212"/><rect x="0" y="0" width="16" height="250" rx="3" fill="#0A0A0A"/><rect x="16" y="0" width="4" height="250" fill="#C7A764" opacity=".5"/><text x="38" y="44" fill="#C7A764" font-family="Inter,sans-serif" font-size="9" letter-spacing="2.5">NOVA DIGITAL</text><text x="38" y="100" fill="#fff" font-family="Georgia,serif" font-size="22" font-weight="bold">Vendre sur</text><text x="38" y="128" fill="#C7A764" font-family="Georgia,serif" font-size="22" font-weight="bold">WhatsApp</text><text x="38" y="156" fill="#C7A764" font-family="Georgia,serif" font-size="22" font-weight="bold">Business</text><rect x="38" y="174" width="70" height="2" fill="#C7A764" opacity=".6"/><text x="38" y="200" fill="#B9B2A7" font-family="Inter,sans-serif" font-size="10">Guide pratique</text><g transform="translate(120 176)"><rect width="48" height="62" rx="8" fill="#FAF8F5"/><rect x="5" y="6" width="38" height="50" rx="5" fill="#1FA855"/><circle cx="24" cy="31" r="12" fill="#FAF8F5"/><path d="M24 23a8 8 0 0 0-6.9 12l-.8 2.7 2.8-.8A8 8 0 1 0 24 23" fill="#1FA855"/></g></g></svg>`,
+  demoEbookVente:`<svg viewBox="0 0 400 300" role="img" aria-label="Couverture de l'e-book Comment vendre en ligne"><rect width="400" height="300" fill="#F2EBE1"/><circle cx="300" cy="80" r="92" fill="#C7A764" opacity=".18"/><g transform="translate(78 26)"><rect x="14" y="0" width="172" height="250" rx="5" fill="#121212"/><rect x="0" y="0" width="16" height="250" rx="3" fill="#0A0A0A"/><rect x="16" y="0" width="4" height="250" fill="#C7A764" opacity=".5"/><text x="38" y="44" fill="#C7A764" font-family="Inter,sans-serif" font-size="9" letter-spacing="2.5">NOVA DIGITAL</text><text x="38" y="104" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="bold">Comment</text><text x="38" y="134" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="bold">vendre</text><text x="38" y="164" fill="#C7A764" font-family="Georgia,serif" font-size="23" font-weight="bold">en ligne</text><rect x="38" y="182" width="70" height="2" fill="#C7A764" opacity=".6"/><text x="38" y="208" fill="#B9B2A7" font-family="Inter,sans-serif" font-size="10">Guide pratique</text><g transform="translate(104 170)"><rect x="0" y="22" width="56" height="38" rx="4" fill="#FAF8F5"/><rect x="4" y="26" width="48" height="30" rx="2" fill="#2A2723"/><rect x="18" y="62" width="20" height="4" fill="#FAF8F5"/><rect x="44" y="12" width="24" height="40" rx="5" fill="#C7A764"/><rect x="47" y="16" width="18" height="30" rx="2" fill="#FAF8F5"/><path d="M-4 54h16l-8 10z" fill="#C7A764" opacity=".0"/><g transform="translate(-26 34)"><path d="M0 8 14 0l14 8v14l-14 8-14-8z" fill="#E6D4AB"/><path d="M0 8l14 8 14-8M14 16v14" stroke="#121212" stroke-width="1.4" fill="none"/></g></g></g></svg>`,
+  demoEbookCreateur:`<svg viewBox="0 0 400 300" role="img" aria-label="Couverture de l'e-book Vos premiers revenus de créateur en 30 jours"><rect width="400" height="300" fill="#F2EBE1"/><circle cx="300" cy="80" r="92" fill="#C7A764" opacity=".18"/><g transform="translate(78 26)"><rect x="14" y="0" width="172" height="250" rx="5" fill="#121212"/><rect x="0" y="0" width="16" height="250" rx="3" fill="#0A0A0A"/><rect x="16" y="0" width="4" height="250" fill="#C7A764" opacity=".5"/><text x="38" y="44" fill="#C7A764" font-family="Inter,sans-serif" font-size="9" letter-spacing="2.5">NOVA DIGITAL</text><text x="38" y="96" fill="#fff" font-family="Georgia,serif" font-size="19" font-weight="bold">Vos premiers</text><text x="38" y="122" fill="#fff" font-family="Georgia,serif" font-size="19" font-weight="bold">revenus de</text><text x="38" y="148" fill="#C7A764" font-family="Georgia,serif" font-size="19" font-weight="bold">créateur</text><text x="38" y="174" fill="#C7A764" font-family="Georgia,serif" font-size="19" font-weight="bold">en 30 jours</text><rect x="38" y="190" width="70" height="2" fill="#C7A764" opacity=".6"/><text x="38" y="214" fill="#B9B2A7" font-family="Inter,sans-serif" font-size="10">Plan d'action</text><g transform="translate(108 180)"><rect x="0" y="26" width="58" height="36" rx="4" fill="#FAF8F5"/><rect x="4" y="30" width="50" height="28" rx="2" fill="#2A2723"/><circle cx="29" cy="12" r="9" fill="#E6D4AB"/><path d="M16 26c0-7 6-10 13-10s13 3 13 10" fill="#E6D4AB"/><rect x="50" y="4" width="18" height="32" rx="4" fill="#C7A764"/><circle cx="70" cy="50" r="7" fill="#C7A764" opacity=".7"/></g></g></svg>`
+};
+
+/* ===========================================================
+   LOGIQUE DE LA BOUTIQUE
+   =========================================================== */
+(function(){
+  const C = NOVA_CONFIG;
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* ---------- WhatsApp : tous les liens .wa-lien utilisent la config ---------- */
+  const waUrl = (msg) => "https://wa.me/" + C.whatsapp.numero + "?text=" + encodeURIComponent(msg || C.whatsapp.message);
+  $$(".wa-lien, #wa-entete").forEach(a => a.href = waUrl());
+  $("#affiche-wa").textContent = C.whatsapp.affichage;
+  $("#affiche-tiktok").textContent = C.reseaux.tiktokAffichage;
+  $("#lien-tiktok").href = C.reseaux.tiktok || "#";
+  $("#annee").textContent = new Date().getFullYear();
+
+  /* ---------- Visuel d'un produit (image réelle ou démo SVG) ---------- */
+  const visuel = p => p.image
+    ? `<img src="${p.image}" alt="${p.alt}" loading="lazy">`
+    : (DEMOS[p.demo] || "");
+
+  /* ---------- Carte produit ---------- */
+  const carte = p => `
+    <article class="carte rev" data-cat="${p.categorie}" id="produit-${p.id}">
+      <div class="carte-img js-detail" data-id="${p.id}" role="button" tabindex="0" aria-label="Voir le détail : ${p.nom}">
+        ${visuel(p)}
+        <span class="cat-tag">${p.etiquette}</span>
+        <span class="voir">Voir le détail</span>
+      </div>
+      <div class="carte-corps">
+        <h3>${p.nom}</h3>
+        <p class="prix">${p.prix}</p>
+        <p>${p.description}</p>
+        <div class="carte-actions">
+          <!-- LIEN D'ACHAT : rempli depuis NOVA_CONFIG.produits[].lienAchat -->
+          <a href="#" class="btn btn-or js-acheter" data-id="${p.id}">Acheter</a>
+          <button class="lien-detail js-panier" data-id="${p.id}" aria-label="Ajouter ${p.nom} au panier">+ Panier</button>
+        </div>
+        ${p.apresPaiement ? `<a class="lien-apres-paiement" href="${p.apresPaiement}" target="_blank" rel="noopener">Après ton paiement, clique ici pour continuer ta commande sur WhatsApp</a>` : ""}
+      </div>
+    </article>`;
+
+  /* ---------- Rendu des grilles ---------- */
+  $("#grille-produits").innerHTML = C.produits.map(carte).join("");
+  $("#grille-ebooks").innerHTML = C.produits.filter(p => p.categorie === "ebook").map(carte).join("");
+  $("#pied-produits").innerHTML = C.produits.map(p => `<li><a href="#produit-${p.id}">${p.nom}</a></li>`).join("");
+
+  /* ---------- Filtres catégories ---------- */
+  $$(".filtre").forEach(b => b.addEventListener("click", () => {
+    $$(".filtre").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-selected","false"); });
+    b.classList.add("on"); b.setAttribute("aria-selected","true");
+    const cat = b.dataset.cat;
+    $$("#grille-produits .carte").forEach(c => {
+      c.style.display = (cat === "tous" || c.dataset.cat === cat) ? "" : "none";
+    });
+  }));
+
+  /* ---------- Boutons Acheter ----------
+     Si lienAchat est vide : aucun faux paiement, on informe le visiteur
+     et on propose WhatsApp. Dès que Muse AI renseigne le lien, il s'ouvre. */
+  const trouve = id => C.produits.find(p => p.id === id);
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".js-acheter");
+    if (!a) return;
+    e.preventDefault();
+    const p = trouve(a.dataset.id);
+    if (!p) return;
+    if (p.lienAchat) { window.open(p.lienAchat, "_blank", "noopener"); return; }
+    toast("Lien de commande bientôt disponible. Commande via WhatsApp.");
+    window.open(waUrl("Bonjour NOVA DIGITAL, je souhaite commander : " + p.nom), "_blank", "noopener");
+  });
+
+  /* ---------- Panier visuel (stocké localement, sans paiement) ---------- */
+  let panier = [];
+  try { panier = JSON.parse(localStorage.getItem("nova_panier") || "[]"); } catch(e){ panier = []; }
+  const sauve = () => localStorage.setItem("nova_panier", JSON.stringify(panier));
+
+  function rendPanier(){
+    const corps = $("#panier-corps"), past = $("#pastille");
+    past.textContent = panier.length;
+    past.classList.toggle("on", panier.length > 0);
+    if (!panier.length){
+      corps.innerHTML = `<div class="panier-vide">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <strong>Ton panier est vide</strong><br>Ajoute un produit pour commencer.</div>`;
+    } else {
+      corps.innerHTML = panier.map(id => { const p = trouve(id); return `
+        <div class="ligne">
+          <div class="vign">${visuel(p)}</div>
+          <div><strong>${p.nom}</strong><small>${p.etiquette}</small></div>
+          <button class="suppr" data-id="${id}" aria-label="Retirer ${p.nom}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>`; }).join("");
+    }
+    const liste = panier.map(id => "- " + trouve(id).nom).join("\n");
+    $("#commander-wa").href = waUrl(panier.length
+      ? "Bonjour NOVA DIGITAL, je souhaite commander :\n" + liste
+      : C.whatsapp.message);
+  }
+  function ajoute(id){
+    if (!panier.includes(id)) { panier.push(id); sauve(); }
+    rendPanier(); toast("Ajouté au panier"); ouvrePanier();
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".js-panier"); if (b){ ajoute(b.dataset.id); return; }
+    const s = e.target.closest(".suppr"); if (s){ panier = panier.filter(x => x !== s.dataset.id); sauve(); rendPanier(); }
+  });
+  const ouvrePanier = () => { $("#panier").classList.add("on"); $("#voile").classList.add("on"); };
+  const fermeTout = () => { $$("#panier,#tiroir,#voile,#modale").forEach(x => x.classList.remove("on")); $("#burger").setAttribute("aria-expanded","false"); };
+  $("#ouvrir-panier").addEventListener("click", ouvrePanier);
+  $("#fermer-panier").addEventListener("click", fermeTout);
+  $("#voile").addEventListener("click", fermeTout);
+  rendPanier();
+
+  /* ---------- Menu mobile ---------- */
+  $("#burger").addEventListener("click", () => { $("#tiroir").classList.add("on"); $("#voile").classList.add("on"); $("#burger").setAttribute("aria-expanded","true"); });
+  $("#fermer-tiroir").addEventListener("click", fermeTout);
+  $$("#tiroir nav a").forEach(a => a.addEventListener("click", fermeTout));
+
+  /* ---------- Fenêtre détail produit ---------- */
+  let produitModale = null;
+  function ouvreDetail(id){
+    const p = trouve(id); if (!p) return;
+    produitModale = p;
+    $("#modale-visuel").innerHTML = visuel(p);
+    $("#modale-cat").textContent = p.etiquette;
+    $("#modale-titre").textContent = p.nom;
+    $("#modale-desc").innerHTML = p.description;
+    $("#modale-prix").textContent = p.prix;
+    $("#modale-points").innerHTML = p.points.map(x => `<li>${x}</li>`).join("");
+    $("#modale-acheter").dataset.id = p.id;
+    const ap = $("#modale-apres-paiement");
+    if (p.apresPaiement) { ap.href = p.apresPaiement; ap.style.display = ""; } else { ap.style.display = "none"; }
+    $("#modale").classList.add("on");
+    $("#fermer-modale").focus();
+  }
+  document.addEventListener("click", e => {
+    const d = e.target.closest(".js-detail"); if (d) ouvreDetail(d.dataset.id);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") fermeTout();
+    if (e.key === "Enter" && e.target.classList.contains("js-detail")) ouvreDetail(e.target.dataset.id);
+  });
+  $("#fermer-modale").addEventListener("click", fermeTout);
+  $("#modale").addEventListener("click", e => { if (e.target.id === "modale") fermeTout(); });
+  $("#modale-panier").addEventListener("click", () => { if (produitModale){ fermeTout(); ajoute(produitModale.id); } });
+
+  /* ---------- Notification ---------- */
+  let tT;
+  function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 2600); }
+
+  /* ---------- Apparition au défilement (léger, compatible Android d'entrée de gamme) ---------- */
+  if ("IntersectionObserver" in window){
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("vu"); obs.unobserve(en.target); } });
+    }, { threshold: .12 });
+    $$(".rev").forEach(el => obs.observe(el));
+  } else { $$(".rev").forEach(el => el.classList.add("vu")); }
+
+  /* ---------- En-tête : ombre + lien actif ---------- */
+  const entete = $("#entete");
+  const sections = ["accueil","services","produits","ebooks","contact"];
+  window.addEventListener("scroll", () => {
+    entete.classList.toggle("scrolle", window.scrollY > 10);
+    let actif = "accueil";
+    sections.forEach(id => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top <= 120) actif = id; });
+    $$(".menu a").forEach(a => a.classList.toggle("actif", a.getAttribute("href") === "#" + actif));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
