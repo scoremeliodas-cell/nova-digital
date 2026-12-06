@@ -156,6 +156,7 @@ p{margin:0 0 1rem}
 /* ---------- Prix ---------- */
 .prix{font-size:1.15rem;font-weight:700;color:var(--noir);margin:0}
 .carte-corps .prix{font-size:1.15rem;font-weight:700;color:var(--noir)}
+.maintenance{font-size:.85rem;color:var(--gris);margin:0}
 .carte-actions{display:flex;gap:9px;margin-top:auto;padding-top:14px}
 .carte-actions .btn{padding:12px 18px;font-size:.88rem;flex:1}
 .lien-apres-paiement{display:block;margin-top:10px;font-size:.85rem;font-weight:600;color:#128c4b;text-decoration:underline;text-underline-offset:2px}
@@ -697,7 +698,8 @@ const NOVA_CONFIG = {
   produits: [
     {
       id: "boutique-animee",
-      prix: "150 000 F CFA",
+      prix: "100 000 F CFA",
+      maintenance: "2 500 F / mois",
       nom: "Ta boutique en ligne professionnelle",
       categorie: "boutique",
       etiquette: "Boutique",
@@ -718,7 +720,8 @@ const NOVA_CONFIG = {
     },
     {
       id: "site-simple",
-      prix: "50 000 F CFA",
+      prix: "25 000 F CFA",
+      maintenance: "2 500 F / mois",
       nom: "Site simple à partager",
       categorie: "boutique",
       etiquette: "Site web",
@@ -897,6 +900,7 @@ const DEMOS = {
       <div class="carte-corps">
         <h3>${p.nom}</h3>
         <p class="prix">${p.prix}</p>
+        ${p.maintenance ? `<p class="maintenance">Maintenance : ${p.maintenance}</p>` : ""}
         <p>${p.description}</p>
         <div class="carte-actions">
           <!-- LIEN D'ACHAT : rempli depuis NOVA_CONFIG.produits[].lienAchat -->
