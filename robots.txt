@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scoremeliodas-cell.github.io/nova-digital/sitemap.xml
