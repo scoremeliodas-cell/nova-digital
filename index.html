@@ -344,7 +344,7 @@ p{margin:0 0 1rem}
 <main id="accueil">
 <section class="heros">
   <div class="wrap heros-grille">
-    <div class="rev">
+    <div class="rev vu">
       <span class="sur">Agence numérique · Afrique francophone</span>
       <h1>Donne une nouvelle <em>dimension</em> à ton business.</h1>
       <p class="lead">Découvre nos solutions digitales pour vendre en ligne, attirer des clients et développer ton activité.</p>
@@ -359,8 +359,8 @@ p{margin:0 0 1rem}
         Boutiques, sites web, vidéos publicitaires et e-books, livrés en numérique.
       </div>
     </div>
-    <div class="heros-visuel rev">
-      <img class="cadre" src="images/hero-boutique.jpg" alt="Boutique en ligne DJETTO DIGITAL">
+    <div class="heros-visuel rev vu">
+      <img class="cadre" src="images/avatar-nova.jpg" alt="Avatar Nova Digital, entrepreneur africain" style="aspect-ratio:4/5;object-fit:cover">
       <div class="badge-flottant">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.4 5.5L20 9.6l-4 4 1 6-5-2.8L7 19.6l1-6-4-4 5.6-1.1z"/></svg>
         Design premium, mobile d'abord
@@ -479,6 +479,7 @@ p{margin:0 0 1rem}
     </div>
     <div class="filtres rev" role="tablist" aria-label="Catégories de produits">
       <button class="filtre on" data-cat="tous" role="tab" aria-selected="true">Tous les produits</button>
+      <button class="filtre" data-cat="nouveautes" role="tab" aria-selected="false">Nouveautés</button>
       <button class="filtre" data-cat="services" role="tab" aria-selected="false">Services sites</button>
       <button class="filtre" data-cat="enfants" role="tab" aria-selected="false">E-books enfants</button>
       <button class="filtre" data-cat="mamans" role="tab" aria-selected="false">Mamans et bébé</button>
@@ -695,8 +696,17 @@ const NOVA_CONFIG = {
     youtube: ""   /* à compléter */
   },
 
-  /* --- Catalogue Chariow : 20 produits (21 déc. 2026) --- */
+  /* --- Catalogue Chariow : 29 produits (21 déc. 2026, liens Makeups nouveautés) --- */
   produits: [
+    { id:"telephone-200", prix:"10 000 F CFA", nom:"200 méthodes pour que ton téléphone dure", categorie:"nouveautes", etiquette:"Nouveauté", description:"100 Android + 100 iPhone : batterie, chaleur, lenteur, fausses rumeurs, vrais gestes.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-telephone-200-methodes.jpg", alt:"200 méthodes pour que ton téléphone dure", lienAchat:"https://chariow.makeup/hvih38knyp" },
+    { id:"ordinateur-200", prix:"10 000 F CFA", nom:"200 méthodes pour que ton ordinateur dure", categorie:"nouveautes", etiquette:"Nouveauté", description:"100 Windows + 100 Mac : entretien, réparations simples, fausses rumeurs.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-ordinateur-200-methodes.jpg", alt:"200 méthodes pour que ton ordinateur dure", lienAchat:"https://chariow.makeup/ewxh56e7s4" },
+    { id:"voyage-leader", prix:"10 000 F CFA", nom:"Le voyage du leader", categorie:"nouveautes", etiquette:"Nouveauté", description:"Devenir un leader respecté, étape par étape, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-le-voyage-du-leader.jpg", alt:"Le voyage du leader", lienAchat:"https://chariow.makeup/70icyuddy1" },
+    { id:"ebook-mobile", prix:"10 000 F CFA", nom:"Ton e-book sur mobile", categorie:"nouveautes", etiquette:"Nouveauté", description:"Crée et vends ton e-book depuis ton téléphone, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-ebook-sur-mobile.jpg", alt:"Ton e-book sur mobile", lienAchat:"https://chariow.makeup/4x8rtod979" },
+    { id:"il-y-a-plus", prix:"10 000 F CFA", nom:"Il y a plus", categorie:"nouveautes", etiquette:"Nouveauté", description:"Aller plus loin que tes limites, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-il-y-a-plus.jpg", alt:"Il y a plus", lienAchat:"https://chariow.makeup/rbali1jn5x" },
+    { id:"avant-abandonner", prix:"10 000 F CFA", nom:"Avant d'abandonner", categorie:"nouveautes", etiquette:"Nouveauté", description:"Le livre à lire avant de tout lâcher, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-avant-d-abandonner.jpg", alt:"Avant d'abandonner", lienAchat:"https://chariow.makeup/bgdy8ifnqy" },
+    { id:"deuxieme-chance", prix:"10 000 F CFA", nom:"La deuxième chance", categorie:"nouveautes", etiquette:"Nouveauté", description:"Un roman original : Aïcha, Abidjan, une deuxième chance.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-la-deuxieme-chance.jpg", alt:"La deuxième chance", lienAchat:"https://chariow.makeup/6btxah0ry3" },
+    { id:"vers-hauteurs", prix:"10 000 F CFA", nom:"Vers les hauteurs", categorie:"nouveautes", etiquette:"Nouveauté", description:"Élever ta vie et tes ambitions, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-vers-les-hauteurs.jpg", alt:"Vers les hauteurs", lienAchat:"https://chariow.makeup/y0eyxookrd" },
+    { id:"resister-derive", prix:"10 000 F CFA", nom:"Résister à la dérive", categorie:"nouveautes", etiquette:"Nouveauté", description:"Garder le cap quand tout te tire en arrière, 60 pages.", points:["Paiement direct et sécurisé sur Chariow","Livraison immédiate après paiement"], image:"images/couverture-resister-a-la-derive.jpg", alt:"Résister à la dérive", lienAchat:"https://chariow.makeup/n3pu82wnj1" },
     { id:"boutique-animee-afrique", prix:"50 000 F CFA", nom:"Boutique animée Afrique", categorie:"services", etiquette:"Service", description:"Ta boutique en ligne animée, mise sur Google, avec tes produits, tes prix et les commandes sur WhatsApp.", points:["Paiement direct et sécurisé sur Chariow","Accès immédiat après paiement"], image:"images/banniere-boutique-animee-afrique.jpg", alt:"Boutique animée Afrique", lienAchat:"https://nlfdakvb.mychariow.market/prd_80otaji3" },
     { id:"boutique-animee-internationale", prix:"200 000 F CFA", nom:"Boutique animée internationale", categorie:"services", etiquette:"Service", description:"Ta boutique en ligne animée pour vendre hors d’Afrique, avec catalogue, prix et commandes sur WhatsApp.", points:["Paiement direct et sécurisé sur Chariow","Accès immédiat après paiement"], image:"images/banniere-boutique-animee-internationale.jpg", alt:"Boutique animée internationale", lienAchat:"https://nlfdakvb.mychariow.market/prd_7f7ohhje" },
     { id:"site-simple-afrique", prix:"25 000 F CFA", nom:"Site simple Afrique", categorie:"services", etiquette:"Service", description:"Un site simple et professionnel à partager avec un lien, avec tes produits et tes prix.", points:["Paiement direct et sécurisé sur Chariow","Accès immédiat après paiement"], image:"images/banniere-site-simple-afrique.jpg", alt:"Site simple Afrique", lienAchat:"https://nlfdakvb.mychariow.market/prd_nn3kwlwj" },
