@@ -1,0 +1,45 @@
+name: Deployer Nova
+on:
+  workflow_dispatch:
+  push:
+    paths: ["nova-digital-deploy-21dec-soir.zip"]
+permissions:
+  contents: write
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire et publier
+        run: |
+          python3 - <<'PY'
+          import shutil, zipfile, pathlib, sys
+          z=pathlib.Path("nova-digital-deploy-21dec-soir.zip")
+          if not z.exists(): sys.exit("zip absent")
+          dest=pathlib.Path("/tmp/nova")
+          shutil.rmtree(dest, ignore_errors=True)
+          dest.mkdir(parents=True)
+          with zipfile.ZipFile(z) as a:
+              print("\n".join(a.namelist()))
+              a.extractall(dest)
+          indexes=sorted(dest.rglob("index.html"), key=lambda p: len(p.parts))
+          if not indexes: sys.exit("index.html introuvable dans le zip")
+          src=indexes[0].parent
+          print("Source:", src)
+          for p in src.rglob("*"):
+              if p.is_dir(): continue
+              rel=p.relative_to(src)
+              if rel.parts[0] in (".git", ".github", "__MACOSX") or rel.name==".DS_Store": continue
+              out=pathlib.Path(rel)
+              out.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, out)
+              print("Copie:", rel)
+          z.unlink()
+          wf=pathlib.Path(".github/workflows/deployer-nova.yml")
+          if wf.exists(): wf.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Aucun changement"; else git commit -m "Publier le site Nova Digital (21 dec. soir)"; git push; fi
