@@ -1,0 +1,42 @@
+name: Decompresser archive Nova
+on:
+  push:
+    paths:
+      - '.github/workflows/decompresser.yml'
+permissions:
+  contents: write
+jobs:
+  decompresser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decompresser et publier
+        run: |
+          set -e
+          mkdir -p /tmp/conserve
+          for f in robots.txt sitemap.xml google83d7627f08dfe687.html; do cp "$f" "/tmp/conserve/$f"; done
+          echo '=== Contenu archive ==='
+          unzip -l nova-digital-corrige-26dec.zip
+          if unzip -Z1 nova-digital-corrige-26dec.zip | grep -E '^/|(^|/)\.\.(/|$)'; then echo 'Chemin dangereux'; exit 1; fi
+          unzip -o nova-digital-corrige-26dec.zip -x '__MACOSX/*' '*/.DS_Store' '.DS_Store'
+          for f in robots.txt sitemap.xml google83d7627f08dfe687.html; do cp "/tmp/conserve/$f" "$f"; done
+          test -f index.html
+          echo '=== Fichiers racine ==='
+          ls -la
+          echo '=== Pages vente ==='
+          find vente -type f -name '*.html' | sort || true
+          echo "NB_PAGES_VENTE=$(find vente -type f -name '*.html' 2>/dev/null | wc -l)"
+          echo "INDEX_LIENS_VENTE=$(grep -o 'vente/' index.html | wc -l)"
+          echo "INDEX_LIENS_CHARIOW=$(grep -o 'chariow' index.html | wc -l)"
+          grep -oE 'https://[^"'"'"' ]*chariow[^"'"'"' ]*' index.html | sort | uniq -c || true
+          echo '=== Liens Chariow pages vente ==='
+          grep -rhoE 'https://[^"'"'"' ]*chariow[^"'"'"' ]*' vente --include='*.html' | sort | uniq -c || true
+          rm nova-digital-corrige-26dec.zip
+          rm .github/workflows/decompresser.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Publie correction Nova : index, pages de vente et images (archive 26 dec)'
+          git push
